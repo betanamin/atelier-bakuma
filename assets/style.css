@@ -80,3 +80,182 @@ ul.products img{width:100%;aspect-ratio:1/1;object-fit:cover}
 .badge{display:inline-block;background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue);border-radius:999px;padding:0 10px;font-size:.8rem;font-weight:bold;align-self:flex-start}
 .gallery{display:grid;gap:10px;margin:0 0 1em}
 .gallery img{width:100%;max-width:420px;margin:0 auto;display:block}
+
+/* ============================================================
+   ショップ（試作）：ファスト系の使いやすさ × 高級系の世界観
+   ヘッダー・フッターはブランドのネイビーのまま、本文だけ明るい背景。
+   理由：写真（特に着用写真）の色が正しく見える。ネイビーの帯とピンクレッドのボタンでブランドと一体に見える。
+   ============================================================ */
+.side-shop{--paper:#faf9f6;--card:#fff;--ink:#1a1a2e;--muted:#6a6a7a;--line:#e6e2da;--blue:#1d4f91;--blue-bg:#eaf1fb;
+  font-family:"Yu Gothic Medium","YuGothic","Yu Gothic","Hiragino Sans","Meiryo",sans-serif;font-weight:500;letter-spacing:.03em;line-height:1.8}
+.side-shop .wrap.wide{max-width:1120px}
+.side-shop header.site.shop,.side-shop footer.site.shop{background:#1a1a2e;color:#fff;border:0}
+.side-shop header.site.shop{padding:14px 0}
+.side-shop header.site.shop .logo{color:#fff;font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-weight:400;letter-spacing:.14em;font-size:1.05rem}
+.side-shop .logo span{display:flex;flex-direction:column;line-height:1.2}
+.side-shop .logo small{font-family:"Yu Gothic Medium","Yu Gothic",sans-serif;font-size:.75rem;letter-spacing:.35em;color:#b9b9cc}
+.side-shop nav.main{gap:6px 22px;letter-spacing:.2em;font-size:.78rem}
+.side-shop nav.main a{color:#fff;text-decoration:none}
+.side-shop nav.main a:hover{text-decoration:underline}
+.side-shop footer.site.shop{color:#b9b9cc;margin-top:40px}
+.side-shop footer.site.shop a{color:#fff}
+.side-shop main{padding:0 0 20px}
+.side-shop h1,.side-shop h2{background:none;padding:0}
+.side-shop .crumbs{margin:18px 0 8px}
+.side-shop .note{border-radius:0}
+
+/* キービジュアル：大きな写真1枚＋短いコピー */
+.shop-hero{position:relative;margin:0 -18px;background:#1a1a2e;color:#fff;text-align:center}
+.shop-hero img{width:100%;max-height:420px;object-fit:cover;border-radius:0;display:block}
+.shop-hero .copy{padding:26px 18px 30px}
+.shop-hero .kicker{margin:0;font-size:.75rem;letter-spacing:.5em;color:#b9b9cc}
+.shop-hero .catch{margin:.4em 0 0;font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-size:1.35rem;letter-spacing:.18em}
+@media(min-width:1160px){.shop-hero{margin:0}}
+
+.shop-h1{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-weight:400;letter-spacing:.3em;font-size:1.2rem;text-align:center;margin:44px 0 18px}
+.shop-h1 small{display:block;font-family:"Yu Gothic Medium","Yu Gothic",sans-serif;font-size:.75rem;letter-spacing:.3em;color:var(--muted);margin-top:2px}
+
+/* カテゴリ絞り込み（JSがあるときだけ表示。なくても全部見える） */
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 22px}
+.tabs[hidden]{display:none}
+.tabs button{font:inherit;font-size:.82rem;letter-spacing:.15em;background:none;color:var(--ink);border:1px solid var(--line);border-radius:0;padding:8px 16px;cursor:pointer;min-height:40px}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* 商品グリッド：スマホ2列・PC3〜4列 */
+.side-shop ul.products{display:grid;grid-template-columns:repeat(2,1fr);gap:26px 12px}
+@media(min-width:720px){.side-shop ul.products{grid-template-columns:repeat(3,1fr);gap:36px 20px}}
+@media(min-width:1000px){.side-shop ul.products{grid-template-columns:repeat(4,1fr)}}
+.side-shop ul.products li{background:none;border:0;padding:0;position:relative;display:block}
+.side-shop ul.products li[hidden]{display:none}
+.side-shop ul.products a{display:flex;flex-direction:column;gap:2px;color:var(--ink)}
+.side-shop ul.products a:hover .ph img{transform:scale(1.03)}
+.ph{display:block;aspect-ratio:4/5;background:#eeece6;overflow:hidden;margin-bottom:8px}
+.ph img{width:100%;height:100%;object-fit:cover;border-radius:0;transition:transform .3s}
+.ph.ph-empty{display:flex;align-items:center;justify-content:center;background:#efede7}
+.ph.ph-empty img{width:46%;height:auto;object-fit:contain;border-radius:0;opacity:.8}
+.en{font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);line-height:1.5}
+.side-shop .pt{font-weight:400;font-size:.88rem;line-height:1.5}
+.side-shop .price{color:var(--ink);font-size:1rem;font-weight:700;letter-spacing:.04em}
+.price small{font-size:.75rem;font-weight:400;color:var(--muted)}
+.side-shop .price.big{font-size:1.5rem;margin:.2em 0 .6em}
+.badge.soon,.badge.new{position:static}
+.side-shop ul.products .badge{position:absolute;top:8px;left:8px;border-radius:0}
+.badge.soon{background:#fff;color:var(--blue);border:1px solid var(--blue);font-size:.75rem;letter-spacing:.12em;padding:0 8px}
+.badge.new{background:var(--ink);color:#fff;border:1px solid var(--ink);font-size:.75rem;letter-spacing:.12em;padding:0 8px;border-radius:0}
+.side-shop ul.products .badge.new{top:8px;left:auto;right:8px}
+
+/* 商品ページ：スマホは縦、PCは写真｜購入欄 */
+.side-shop article.product{display:grid;gap:22px;margin-top:6px}
+@media(min-width:800px){.side-shop article.product{grid-template-columns:1.1fr 1fr;gap:56px;align-items:start}
+  .side-shop .gallery{grid-template-columns:1fr 1fr}.side-shop .gallery .ph:first-child{grid-column:1/3}
+  .side-shop .info{position:sticky;top:16px}}
+.side-shop .gallery{display:grid;gap:8px;margin:0}
+.side-shop .gallery .ph{max-width:none;margin:0}
+.side-shop .info h1{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-weight:400;font-size:1.35rem;letter-spacing:.08em;margin:.1em 0 .3em}
+.side-shop .info .en{margin:0}
+.side-shop .info .badges{margin:0 0 4px;display:flex;gap:6px}
+.side-shop .desc{color:var(--muted);font-size:.9rem;margin:0 0 18px}
+.opt{border:0;padding:0;margin:0 0 16px;min-width:0}
+.opt legend{font-size:.75rem;letter-spacing:.18em;color:var(--muted);padding:0;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.chip span{display:inline-block;min-width:48px;text-align:center;border:1px solid var(--line);background:#fff;padding:9px 14px;font-size:.85rem;cursor:pointer}
+.chip input:checked+span{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.chip input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
+.btn.buy{display:block;width:100%;border-radius:0;box-shadow:none;padding:16px;letter-spacing:.15em;font:inherit;font-weight:700;cursor:pointer}
+.btn.buy.off{background:#d9d6cf;border-color:#d9d6cf;color:#6a6a7a!important;cursor:not-allowed}
+.details{margin-top:26px;border-top:1px solid var(--line)}
+.details details{border-bottom:1px solid var(--line)}
+.details summary{cursor:pointer;padding:14px 2px;font-size:.88rem;letter-spacing:.1em;list-style:none;display:flex;justify-content:space-between}
+.details summary::after{content:"+";color:var(--muted)}
+.details details[open] summary::after{content:"−"}
+.details summary::-webkit-details-marker{display:none}
+.dbody{padding:0 2px 14px;font-size:.88rem}
+.dbody ul{padding-left:1.2em;margin:.2em 0}
+.dbody p{margin:.3em 0}
+.dbody .table-wrap table{font-size:.8rem}
+.dbody .table-wrap th,.dbody .table-wrap td{border-color:var(--line)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* 展開サイズ・カラー（選ぶ形ではなく文字の表示） */
+.lineups{margin:0 0 14px}
+.lineup{margin:.2em 0;font-size:.9rem}
+.lineup span{display:inline-block;min-width:6.5em;font-size:.8rem;letter-spacing:.1em;color:var(--muted)}
+.side-shop .gallery a.zoom{display:block;cursor:zoom-in}
+.side-shop .gallery a.zoom:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.side-shop .related{margin-top:56px}
+.side-shop .related h2{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-weight:400;letter-spacing:.2em;font-size:1.05rem;text-align:center;margin:0 0 18px}
+
+/* ショップの案内ページ・仮置き表示 */
+.tbd{background:#fff3c4;color:#6b5400;border:1px dashed #c9a400;padding:0 .25em;border-radius:3px;font-size:.92em}
+.side-shop .shoppage{max-width:760px;margin:0 auto;padding-bottom:20px}
+.side-shop .shoppage h1{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-weight:400;letter-spacing:.12em;font-size:1.4rem;margin:.6em 0 .8em}
+.side-shop .shoppage h2{font-size:1.05rem;margin:1.8em 0 .5em;padding-bottom:.3em;border-bottom:1px solid var(--line)}
+.side-shop .shoppage .table-wrap{overflow-x:auto}
+.side-shop .shoppage th,.side-shop .shoppage td{vertical-align:top}
+.side-shop .shoppage .draft-note{background:#fff3c4;border:1px dashed #c9a400;color:#6b5400}
+.side-shop footer.site.shop ul.shopfoot{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.85rem;margin-bottom:12px}
+.side-shop .morelinks{font-size:.88rem}
+
+/* おすすめパネル */
+.side-shop .featured{margin:34px 0 0}
+.side-shop .feat-label{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-weight:400;letter-spacing:.3em;font-size:1.1rem;text-align:center;margin:0 0 14px}
+.side-shop .feat-label small{display:block;font-family:"Yu Gothic Medium","Yu Gothic",sans-serif;font-size:.75rem;letter-spacing:.3em;color:var(--muted)}
+.side-shop .feat-card{display:grid;gap:16px;background:var(--card);border:1px solid var(--line);padding:16px;color:var(--ink);text-decoration:none}
+@media(min-width:720px){.side-shop .feat-card{grid-template-columns:1fr 1fr;gap:36px;align-items:center;padding:28px}}
+.side-shop .feat-card .ph{max-width:420px;margin:0 auto}
+.side-shop .feat-text{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.side-shop .feat-title{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-size:1.5rem;letter-spacing:.08em;line-height:1.4}
+.side-shop .feat-desc{color:var(--muted);font-size:.92rem}
+.side-shop .feat-card .price{font-size:1.4rem}
+.side-shop .feat-card .btn{margin-top:6px}
+/* 写真の拡大表示 */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(10,10,20,.92);display:flex;align-items:center;justify-content:center}
+.lb[hidden]{display:none}
+.lb figure{margin:0;max-width:min(92vw,820px);max-height:92vh;display:flex;flex-direction:column;align-items:center;gap:8px}
+.lb img{max-width:100%;max-height:80vh;object-fit:contain;background:#fff;border-radius:0}
+.lb figcaption{color:#e6e6f0;font-size:.85rem;text-align:center}
+.lb button{position:absolute;background:rgba(20,20,40,.72);color:#fff;border:2px solid rgba(255,255,255,.85);box-shadow:0 2px 8px rgba(0,0,0,.35);cursor:pointer;line-height:1;width:48px;height:48px;font-size:2.2rem;border-radius:50%}
+.lb button:hover{background:rgba(20,20,40,.9)}
+.lb button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.lb .lb-x{top:12px;right:12px}
+.lb .lb-p{left:8px;top:50%;transform:translateY(-50%)}
+.lb .lb-n{right:8px;top:50%;transform:translateY(-50%)}
+body.lb-open{overflow:hidden}
+
+/* 送料・返品・日数の表示（隠さない）と、スマホの追いかけ購入バー */
+.side-shop .shipinfo{margin:10px 0 14px;font-size:.88rem}
+.side-shop .shipline{margin:-.3em 0 .5em;font-size:.85rem;color:var(--blue)}
+.side-shop .shipline.free{font-weight:700}
+.buynotes{list-style:none;margin:12px 0;padding:10px 12px;background:var(--blue-bg);border-left:5px solid var(--blue);font-size:.88rem;color:var(--ink)}
+.buynotes li{margin:.35em 0}
+.buynotes li.strong{font-weight:700}
+.stickybuy{display:none}
+@media(max-width:719px){
+  .side-shop article.product{padding-bottom:88px}
+  .stickybuy{display:flex;align-items:center;gap:12px;position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--card);border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -2px 10px rgba(0,0,0,.12)}
+  .stickybuy .sb-price{flex:0 0 auto;font-weight:700;font-size:1.05rem;line-height:1.3;color:var(--ink)}
+  .stickybuy .sb-price small{display:block;font-weight:400;font-size:.7rem;color:var(--muted)}
+  .stickybuy .sb-price a{display:block;font-weight:400;font-size:.72rem}
+  .stickybuy .btn.buy{flex:1;width:auto;min-height:52px;font-size:1.05rem;text-align:center;padding:12px 8px;letter-spacing:.1em}
+}
+@media(max-width:719px){body:has(.stickybuy) footer.site{padding-bottom:calc(96px + env(safe-area-inset-bottom))}}
+
+/* 商品写真スライダー（JSがあるときだけ。JSなしは縦に並ぶ） */
+.gwrap{position:relative}
+.side-shop .gallery.slider{display:flex;gap:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.side-shop .gallery.slider::-webkit-scrollbar{display:none}
+.side-shop .gallery.slider a.zoom{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
+.side-shop .gallery.slider .ph{margin:0}
+.gwrap .gp,.gwrap .gn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.9);background:rgba(20,20,40,.6);color:#fff;font-size:1.9rem;line-height:1;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.35);padding:0}
+.gwrap .gp{left:8px}.gwrap .gn{right:8px}
+.gwrap button:focus-visible,.gbar button:focus-visible,.lb-dots button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.gbar{display:flex;flex-direction:column;align-items:center;gap:4px;margin:8px 0 14px}
+.dots{display:inline-flex;gap:0;background:rgba(20,20,40,.78);border-radius:99px;padding:2px 6px}
+.dots .dot{width:26px;height:26px;padding:0;border:0;background:none;cursor:pointer;position:relative}
+.dots .dot::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#9a9aa4;box-shadow:0 0 0 1px rgba(0,0,0,.45)}
+.dots .dot[aria-current="true"]::after{background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 3px 1px rgba(0,0,0,.35)}
+.gpause{background:none;border:0;color:var(--blue);font-size:.78rem;text-decoration:underline;cursor:pointer;padding:4px 8px}
+.lb-dots{margin-top:6px}
+.gcol{min-width:0}
+.lb .dots .dot,.lb .dots .dot:hover{box-shadow:none;background:none;border:0;width:26px;height:26px;border-radius:0;font-size:0}
